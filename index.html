@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#080A12" />
+  <title>CustomGIS Mty — Mapas vivos para operaciones reales</title>
+  <meta name="description" content="CustomGIS Mty: mapas georreferenciados, apps móviles, web maps, sincronización en tiempo real, monitoreo, dashboards y GIS + IA. Beneficios, casos de uso y resultados." />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Background layers -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg__aurora"></div>
+    <div class="bg__grid"></div>
+    <div class="bg__vignette"></div>
+  </div>
+
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- Topbar -->
+  <header class="topbar" id="top">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top" aria-label="Inicio CustomGIS Mty">
+        <span class="brand__mark" aria-hidden="true">
+          <img class="brand__logo" src="assets/images/logo_c_g.png" alt="">
+</span>
+        <span class="brand__text">
+          <span class="brand__name">CustomGIS</span>
+          <span class="brand__city">Mty</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navMenu">
+          <span class="nav__toggleIcon" aria-hidden="true"></span>
+          <span class="sr-only">Abrir menú</span>
+        </button>
+
+        <div class="nav__menu" id="navMenu">
+          <a class="nav__link" href="#servicios" data-spy>Servicios</a>
+          <a class="nav__link" href="#sectores" data-spy>Sectores</a>
+          <a class="nav__link" href="#portafolio" data-spy>Portafolio</a>
+          <a class="nav__link" href="#proceso" data-spy>Proceso</a>
+          <a class="nav__link" href="#stack" data-spy>Capacidades</a>
+          <a class="nav__link" href="#faq" data-spy>FAQs</a>
+          <a class="nav__link nav__link--cta" href="#contacto" data-spy>Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero section" aria-label="Presentación">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="badges reveal" data-reveal>
+            <span class="badge">Geo-First</span>
+            <span class="badge">Real-time Ops</span>
+            <span class="badge">Offline-first</span>
+            <span class="badge">Dashboards</span>
+            <span class="badge">AI-ready</span>
+          </div>
+
+          <h1 class="hero__title reveal" data-reveal>
+            Mapas vivos para <span class="glow">operaciones reales</span>.
+          </h1>
+
+          <p class="hero__subtitle reveal" data-reveal>
+            Conecta campo + oficina con datos georreferenciados, monitoreo y tableros operativos.
+            Más trazabilidad, mejores decisiones, menos fricción.
+          </p>
+
+          <div class="hero__actions reveal" data-reveal>
+            <a class="btn btn--primary" href="#contacto" data-ripple>
+              Solicitar demo
+              <span class="btn__icon" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="#portafolio" data-ripple>
+              Ver portafolio
+            </a>
+          </div>
+          
+
+          <div class="hero__stats reveal" data-reveal aria-label="Resultados estimados">
+            <div class="stat">
+              <div class="stat__value" data-count="35">0</div>
+              <div class="stat__label">–35% tiempos de respuesta*</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value" data-count="2">0</div>
+              <div class="stat__label">+2× visibilidad operativa*</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value" data-count="99">0</div>
+              <div class="stat__label">99% trazabilidad*</div>
+            </div>
+            <div class="fineprint">*Resultados varían según datos, procesos y adopción.</div>
+          </div>
+
+          <div class="hero__scrollHint" aria-hidden="true">
+            <div class="scrollArrow"></div>
+            <div class="scrollText">Scroll</div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase (CSS mock map panel) -->
+        <div class="hero__showcase reveal" data-reveal>
+          <div class="glassCard showcase" role="img" aria-label="Mockup de panel geoespacial">
+            <div class="showcase__top">
+              <div class="dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="showcase__title">
+                <strong>Ops Map</strong>
+                <span class="muted">live layer</span>
+              </div>
+              <div class="showcase__pill">SYNC ✓</div>
+            </div>
+
+            <div class="showcase__map">
+              <div class="mapGrid" aria-hidden="true"></div>
+
+              <!-- Route -->
+              <svg class="route" viewBox="0 0 520 320" preserveAspectRatio="none" aria-hidden="true">
+                <path class="route__path" d="M40,260 C140,180 160,200 230,170 C300,140 330,70 420,100 C460,115 490,90 500,70" />
+                <path class="route__glow" d="M40,260 C140,180 160,200 230,170 C300,140 330,70 420,100 C460,115 490,90 500,70" />
+              </svg>
+
+              <!-- Pins -->
+              <div class="pin pin--a" style="--x:14%;--y:79%">
+                <span class="pin__dot"></span><span class="pin__pulse"></span>
+              </div>
+              <div class="pin pin--b" style="--x:45%;--y:52%">
+                <span class="pin__dot"></span><span class="pin__pulse"></span>
+              </div>
+              <div class="pin pin--c" style="--x:78%;--y:32%">
+                <span class="pin__dot"></span><span class="pin__pulse"></span>
+              </div>
+
+              <!-- Floating info card -->
+              <div class="miniCard" style="--x:58%;--y:18%">
+                <div class="miniCard__kpi">
+                  <span class="dotLive" aria-hidden="true"></span>
+                  <span>Del campo al dashboard</span>
+                </div>
+                <div class="miniCard__row">
+                  <span class="tag">Evidencia</span>
+                  <span class="tag">Status</span>
+                  <span class="tag">Ubicación</span>
+                </div>
+              </div>
+
+              <!-- Mini chart -->
+              <div class="miniChart" aria-hidden="true">
+                <div class="miniChart__bars">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="miniChart__label">KPI</div>
+              </div>
+            </div>
+
+            <div class="showcase__bottom">
+              <div class="chip">
+                <span class="chip__icon" aria-hidden="true">◎</span>
+                <span>Alertas</span>
+              </div>
+              <div class="chip">
+                <span class="chip__icon" aria-hidden="true">⟲</span>
+                <span>Rutas</span>
+              </div>
+              <div class="chip">
+                <span class="chip__icon" aria-hidden="true">▦</span>
+                <span>Capas</span>
+              </div>
+              <div class="chip">
+                <span class="chip__icon" aria-hidden="true">⟡</span>
+                <span>IA aplicada</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__note">
+            <span class="hero__noteLine"></span>
+            <span class="hero__noteText">Sin revelar “cómo”, mostrando lo que logras.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>Servicios</h2>
+          <p>Capacidades geoespaciales enfocadas en <strong>resultado</strong>: control, visibilidad y evidencia operativa.</p>
+        </div>
+
+        <div class="cardsGrid">
+          <!-- 10+ cards -->
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M4 7l8-4 8 4-8 4-8-4z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M4 12l8 4 8-4" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M4 17l8 4 8-4" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <h3>Web maps interactivos</h3>
+            <p>Capas, filtros y visualización dinámica para entender lo que pasa en territorio.</p>
+            <div class="card3d__tags">
+              <span class="tag">Layers</span><span class="tag">Insights</span><span class="tag">UI pro</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9 6h6M9 10h6M9 14h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Apps móviles de captura</h3>
+            <p>Formularios claros, evidencia y geolocalización con enfoque offline/online.</p>
+            <div class="card3d__tags">
+              <span class="tag">Mobile</span><span class="tag">Offline-first</span><span class="tag">Evidence</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M4 12a8 8 0 0116 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M7 12a5 5 0 0110 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M12 12v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M12 18.5a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3>Sincronización en tiempo real</h3>
+            <p>Información actualizada para coordinar cuadrillas, tareas y evidencias sin caos.</p>
+            <div class="card3d__tags">
+              <span class="tag">Real-time</span><span class="tag">Ops</span><span class="tag">Control</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M4 19V5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M4 19h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M7 15l3-4 3 2 4-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Dashboards operativos</h3>
+            <p>KPIs y tableros para priorizar, auditar avances y mostrar impacto.</p>
+            <div class="card3d__tags">
+              <span class="tag">KPIs</span><span class="tag">Decisions</span><span class="tag">Audit</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M12 7v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Monitoreo y mantenimiento</h3>
+            <p>Activos e infraestructura: estatus, historial, evidencias y prioridades.</p>
+            <div class="card3d__tags">
+              <span class="tag">Assets</span><span class="tag">History</span><span class="tag">SLA</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M7 8h10M7 12h10M7 16h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H9l-5 2V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Integración con sistemas</h3>
+            <p>Conecta tus datos existentes para no duplicar esfuerzo y mejorar flujo de información.</p>
+            <div class="card3d__tags">
+              <span class="tag">Integration</span><span class="tag">Data</span><span class="tag">Flow</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M4 7h16M7 7v14M17 7v14M4 11h16M4 15h16M4 19h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Calidad y validación (QA/QC)</h3>
+            <p>Reglas y revisiones para que el dato sea confiable y útil en operación.</p>
+            <div class="card3d__tags">
+              <span class="tag">QA/QC</span><span class="tag">Rules</span><span class="tag">Trust</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M7 3h10v18H7z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Reportes automatizados</h3>
+            <p>Exportables listos para auditoría y operación: claridad, evidencia y consistencia.</p>
+            <div class="card3d__tags">
+              <span class="tag">PDF</span><span class="tag">Excel</span><span class="tag">Word</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M3 12h6l3-6 3 12 3-6h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Análisis geoespacial</h3>
+            <p>Coberturas, rutas, proximidades y priorización para decisiones defensables.</p>
+            <div class="card3d__tags">
+              <span class="tag">Routing</span><span class="tag">Coverage</span><span class="tag">Priority</span>
+            </div>
+          </article>
+
+          <article class="card3d reveal" data-reveal>
+            <div class="card3d__shine" aria-hidden="true"></div>
+            <div class="card3d__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 2l3 6 7 .9-5 4.3 1.5 7-6.5-3.6L5.5 20 7 13.2 2 8.9 9 8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>IA aplicada (posibilidades)</h3>
+            <p>Detección, clasificación y alertas como aceleradores — sin humo, con foco en valor.</p>
+            <div class="card3d__tags">
+              <span class="tag">Detection</span><span class="tag">Alerts</span><span class="tag">Assist</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sectores -->
+    <section id="sectores" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>Soluciones por sector</h2>
+          <p>Elige un sector y mira ejemplos de uso. Todo enfocado a beneficios y resultados.</p>
+        </div>
+
+        <div class="sectorUI reveal" data-reveal>
+          <div class="chips" role="tablist" aria-label="Sectores">
+            <button class="chipBtn is-active" type="button" role="tab" aria-selected="true" data-sector="municipio" data-ripple>Municipio</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="energia" data-ripple>Energía / Utilities</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="logistica" data-ripple>Logística</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="construccion" data-ripple>Construcción</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="seguridad" data-ripple>Seguridad</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="inmobiliario" data-ripple>Inmobiliario</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="industria" data-ripple>Industria</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="ambiente" data-ripple>Medio ambiente</button>
+            <button class="chipBtn" type="button" role="tab" aria-selected="false" data-sector="eventos" data-ripple>Eventos</button>
+          </div>
+
+          <div class="sectorPanel glassCard" role="tabpanel" aria-live="polite">
+            <div class="sectorPanel__head">
+              <h3 id="sectorTitle">Municipio</h3>
+              <p id="sectorDesc" class="muted">Evidencia en campo, control de cuadrillas y visibilidad para priorizar mantenimiento urbano.</p>
+            </div>
+
+            <div class="sectorPanel__grid">
+              <div class="sectorCases" id="sectorCases" aria-label="Casos de uso">
+                <!-- JS inject -->
+              </div>
+
+              <div class="sectorOutcome">
+                <div class="sectorOutcome__kicker">Outcome</div>
+                <div class="sectorOutcome__title" id="sectorOutcomeTitle">Más control. Menos fricción.</div>
+                <p class="sectorOutcome__text" id="sectorOutcomeText">
+                  La operación se vuelve medible: qué se hizo, dónde, cuándo, con evidencia y seguimiento.
+                </p>
+
+                <div class="sectorOutcome__badges" id="sectorOutcomeBadges" aria-label="Capacidades relacionadas">
+                  <!-- JS inject -->
+                </div>
+              </div>
+            </div>
+
+            <div class="sectorPanel__foot fineprint">
+              Ejemplos conceptuales. No muestran clientes reales ni arquitecturas internas.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portafolio -->
+    <section id="portafolio" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>Portafolio conceptual</h2>
+          <p>9 ideas de proyectos típicos — diseñados para múltiples sectores, sin revelar información sensible.</p>
+</div>
+        </div>
+
+
+
+        <div class="portfolioGrid">
+          <!-- 9 cards, open modal -->
+          <button class="portfolioCard reveal" data-reveal data-portfolio="0" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/1censo.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Censo inteligente de activos urbanos</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Field</span><span class="tag">QA/QC</span><span class="tag">Assets</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Captura en campo con evidencia, validación y tablero de avance por zona.
+            </div>
+          </button>
+
+          
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="1" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/2rutas.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Ruta óptima de cuadrillas y evidencias</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Routing</span><span class="tag">SLA</span><span class="tag">Ops</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Priorización y trazabilidad: tareas, llegada, foto y cierre con KPIs.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="2" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/4tableros.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Dashboard de riesgo y priorización</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Heatmap</span><span class="tag">Risk</span><span class="tag">Decisions</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Visualiza hotspots, causas y acciones sugeridas con historial y tendencias.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="3" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/3monitoreo.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Monitoreo de infraestructura crítica</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Alerts</span><span class="tag">History</span><span class="tag">Audit</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Estado, evidencia y alertas por umbrales para mantenimiento preventivo.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="4" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/2rutas.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Logística con geocercas operativas</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Geofence</span><span class="tag">ETA</span><span class="tag">Trace</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Eventos por zona, alertas por desviación y tablero de cumplimiento.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="5" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/3monitoreo.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Obra: avance por frente y evidencia</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Progress</span><span class="tag">Photos</span><span class="tag">QA</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Control de avance y calidad con inspecciones y reportes automatizados.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="6" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/4tableros.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Inventario territorial para inmobiliario</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Sites</span><span class="tag">Market</span><span class="tag">Layers</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Capas de contexto, comparables y reportes para decisiones de ubicación.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="7" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/5QAQC.png')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Industria: seguridad y rondines</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Check-ins</span><span class="tag">Routes</span><span class="tag">Audit</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Rutas de inspección, evidencia, hallazgos y tablero de cumplimiento.
+            </div>
+          </button>
+
+          <button class="portfolioCard reveal" data-reveal data-portfolio="8" type="button" data-ripple>
+            
+            <div class="portfolioCard__media" style="--img:url('assets/images/hero2.jpg')" aria-hidden="true"></div>
+            <div class="portfolioCard__bg" aria-hidden="true"></div>
+            <div class="portfolioCard__top">
+              <div class="portfolioCard__title">Eventos: mapas interactivos y operación</div>
+              <div class="portfolioCard__tags">
+                <span class="tag">Wayfinding</span><span class="tag">Live</span><span class="tag">Experience</span>
+              </div>
+            </div>
+            <div class="portfolioCard__desc">
+              Directorio, notificaciones y mapa dinámico para mejorar experiencia y control.
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>Cómo trabajamos</h2>
+          <p>Un proceso claro que reduce riesgos, acelera adopción y cuida la calidad del dato.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal" data-reveal>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card glassCard">
+              <h3>Descubrimiento</h3>
+              <p>Definimos objetivos, flujos y criterios de éxito con enfoque operativo.</p>
+              <div class="timeline__meta">
+                <span class="tag">Scope</span><span class="tag">KPIs</span><span class="tag">Risk</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item reveal" data-reveal>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card glassCard">
+              <h3>Diseño</h3>
+              <p>Interfaces y experiencia: claridad en campo y lectura inmediata en tablero.</p>
+              <div class="timeline__meta">
+                <span class="tag">UX</span><span class="tag">Forms</span><span class="tag">Maps</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item reveal" data-reveal>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card glassCard">
+              <h3>Implementación</h3>
+              <p>Construimos módulos por etapas para validar valor desde temprano.</p>
+              <div class="timeline__meta">
+                <span class="tag">MVP</span><span class="tag">Iterate</span><span class="tag">Quality</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item reveal" data-reveal>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card glassCard">
+              <h3>Integración</h3>
+              <p>Conectamos tus datos y procesos sin frenar operación ni duplicar trabajo.</p>
+              <div class="timeline__meta">
+                <span class="tag">Sync</span><span class="tag">Data</span><span class="tag">Flow</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item reveal" data-reveal>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card glassCard">
+              <h3>Capacitación</h3>
+              <p>Entrenamos por rol: campo, supervisión y administración con guías claras.</p>
+              <div class="timeline__meta">
+                <span class="tag">Roles</span><span class="tag">Playbooks</span><span class="tag">Adoption</span>
+              </div>
+            </div>
+          </li>
+          <li class="timeline__item reveal" data-reveal>
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <div class="timeline__card glassCard">
+              <h3>Soporte</h3>
+              <p>Mejora continua: ajustes, nuevas capas, reportes y refinamiento de KPIs.</p>
+              <div class="timeline__meta">
+                <span class="tag">Support</span><span class="tag">Enhance</span><span class="tag">Scale</span>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>Stack & capacidades</h2>
+          <p>Más que tecnología: <strong>operación medible</strong> con datos confiables.</p>
+        </div>
+
+        <div class="stackGrid">
+          <div class="glassCard stackCard reveal" data-reveal>
+            <h3>Capacidades</h3>
+            <div class="badgeCloud">
+              <span class="pill">Real-time Ops</span>
+              <span class="pill">Offline-first</span>
+              <span class="pill">Dashboards</span>
+              <span class="pill">IoT-ready</span>
+              <span class="pill">QA de datos</span>
+              <span class="pill">Roles & permisos</span>
+              <span class="pill">Rutas & ETA</span>
+              <span class="pill">Evidencia</span>
+              <span class="pill">Alertas</span>
+              <span class="pill">Auditoría</span>
+              <span class="pill">Exportables</span>
+              <span class="pill">Escalable</span>
+            </div>
+          </div>
+
+          <div class="glassCard stackCard reveal" data-reveal>
+            <h3>Enfoque</h3>
+            <ul class="checklist">
+              <li>Menos fricción en campo, más claridad en oficina.</li>
+              <li>Datos defensables: evidencia, historial, reglas QA/QC.</li>
+              <li>Lectura rápida: mapas + KPIs + prioridades.</li>
+              <li>Diseño 2026: pro, elegante, accesible y rápido.</li>
+            </ul>
+            <div class="fineprint">No vendemos “humo”: vendemos visibilidad y control.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>FAQs</h2>
+          <p>Lo esencial para decidir rápido sin entrar en detalles sensibles.</p>
+        </div>
+
+        <div class="faq">
+          <details class="faqItem reveal" data-reveal>
+            <summary>¿Esto sirve si ya tengo datos en Excel o sistemas internos?</summary>
+            <div class="faqItem__body">
+              Sí. Podemos partir de lo que ya existe y enfocarnos en orden, calidad y visualización útil para operación.
+            </div>
+          </details>
+
+          <details class="faqItem reveal" data-reveal>
+            <summary>¿Puedo usarlo con cuadrillas en zonas sin señal?</summary>
+            <div class="faqItem__body">
+              Sí. En escenarios offline-first, se prioriza captura clara y sincronización cuando hay conectividad.
+            </div>
+          </details>
+
+          <details class="faqItem reveal" data-reveal>
+            <summary>¿Incluye dashboards y reportes exportables?</summary>
+            <div class="faqItem__body">
+              Sí. KPIs por zona, avances, auditoría y exportables (según necesidades del proyecto).
+            </div>
+          </details>
+
+          <details class="faqItem reveal" data-reveal>
+            <summary>¿Qué tan rápido se puede ver valor?</summary>
+            <div class="faqItem__body">
+              Con un MVP bien definido se puede validar valor temprano con módulos clave y expansión por fases.
+            </div>
+          </details>
+
+          <details class="faqItem reveal" data-reveal>
+            <summary>¿La parte de IA es obligatoria?</summary>
+            <div class="faqItem__body">
+              No. La IA se agrega solo si aporta valor medible (detección, clasificación, alertas). El core es operación.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="sectionHead reveal" data-reveal>
+          <h2>Contacto</h2>
+          <p>Cuéntanos el sector y el reto. Te devolvemos una propuesta clara y accionable.</p>
+        </div>
+
+        <div class="contactGrid">
+          <form class="glassCard form reveal" data-reveal id="contactForm" novalidate>
+            <div class="form__row">
+              <label class="field">
+                <span class="field__label">Nombre</span>
+                <input class="field__input" name="name" type="text" autocomplete="name" required minlength="2" placeholder="Tu nombre" />
+              </label>
+
+              <label class="field">
+                <span class="field__label">Email</span>
+                <input class="field__input" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field__label">Sector</span>
+              <select class="field__input" name="sector" required>
+                <option value="" selected disabled>Selecciona…</option>
+                <option>Municipio</option>
+                <option>Energía / Utilities</option>
+                <option>Logística</option>
+                <option>Construcción</option>
+                <option>Seguridad</option>
+                <option>Inmobiliario</option>
+                <option>Industria</option>
+                <option>Medio ambiente</option>
+                <option>Eventos</option>
+                <option>Otro</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Mensaje</span>
+              <textarea class="field__input field__input--textarea" name="message" required minlength="10" placeholder="Describe el reto: qué necesitas ver, medir o controlar…"></textarea>
+            </label>
+
+            <div class="form__actions">
+              <button class="btn btn--primary" type="submit" data-ripple>
+                Enviar
+                <span class="btn__icon" aria-hidden="true">↗</span>
+              </button>
+              <div class="form__status" id="formStatus" role="status" aria-live="polite"></div>
+            </div>
+
+            <p class="fineprint">
+              Privacidad: usamos tu info solo para responder. No compartimos datos. Sin spam.
+            </p>
+          </form>
+
+          <aside class="glassCard contactAside reveal" data-reveal>
+            <h3>Lo que puedes esperar</h3>
+            <ul class="checklist">
+              <li>Respuesta clara con enfoque en impacto.</li>
+              <li>Propuesta por fases (MVP → escalamiento).</li>
+              <li>Enfoque en trazabilidad y evidencia.</li>
+              <li>UI 2026 pro, rápida y usable en móvil.</li>
+            </ul>
+
+            <div class="contactAside__cta">
+              <div class="miniCallout">
+                <div class="miniCallout__title">CustomGIS Mty</div>
+                <div class="miniCallout__text">“Del campo al dashboard en segundos.”</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__left">
+          <div class="brand brand--footer">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                <path d="M12 22s7-6.1 7-12a7 7 0 10-14 0c0 5.9 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M12 13.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4z" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">CustomGIS</span>
+              <span class="brand__city">Mty</span>
+            </span>
+          </div>
+          <p class="muted">Tecnología geoespacial premium para operación en campo y tablero.</p>
+        </div>
+
+        <div class="footer__right">
+          <a href="#servicios" class="footer__link">Servicios</a>
+          <a href="#portafolio" class="footer__link">Portafolio</a>
+          <a href="#contacto" class="footer__link">Contacto</a>
+          <span class="footer__sep" aria-hidden="true">•</span>
+          <span class="fineprint">© <span id="year"></span> CustomGIS Mty</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Portfolio Modal -->
+  <div class="modal" id="portfolioModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle de portafolio">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__header">
+        <div>
+          <div class="modal__kicker">Portafolio</div>
+          <h3 class="modal__title" id="modalTitle">Título</h3>
+        </div>
+        <button class="iconBtn" type="button" aria-label="Cerrar" data-close-modal data-ripple>
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <p class="modal__desc" id="modalDesc"></p>
+
+        <div class="modal__media">
+          <img id="modalImg" class="modal__img" src="assets/images/1censo.png" alt="Vista previa del proyecto" loading="lazy">
+        </div>
+
+        <div class="modal__grid">
+          <div class="modal__box">
+            <div class="modal__boxTitle">Beneficios</div>
+            <ul class="modal__list" id="modalBenefits"></ul>
+          </div>
+          <div class="modal__box">
+            <div class="modal__boxTitle">Componentes</div>
+            <div class="badgeCloud" id="modalBadges"></div>
+          </div>
+        </div>
+
+        <div class="fineprint">Detalle conceptual. Sin clientes reales y sin “receta” técnica.</div>
+      </div>
+
+      <div class="modal__footer">
+        <a class="btn btn--ghost" href="#contacto" data-close-modal data-ripple>Quiero algo así</a>
+        <button class="btn btn--primary" type="button" data-close-modal data-ripple>Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top -->
+  <button class="backTop" id="backTop" type="button" aria-label="Volver arriba" data-ripple>
+    ↑
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
